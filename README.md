@@ -79,3 +79,10 @@ We will have two schedulers running every N minutes:
 * **BASIC_ANNUAL** -   $ 167,90/year
 * **PREMIUM_ANNUAL** - $ 335,90/year
 * **FAMILY_ANNUAL** -  $ 499,90/year
+
+
+
+# Design Decisions
+
+When pyment gateway fails, we should retry it, but not immediately: we should wait some time before retrying, and we should increase the delay between retries. (Exponential Backoff)
+
